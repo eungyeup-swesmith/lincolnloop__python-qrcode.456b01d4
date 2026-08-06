@@ -391,7 +391,7 @@ class QRCode(Generic[GenericImage]):
             row >= 0
             and row < len(self.modules)
             and col >= 0
-            and col < len(self.modules[row])
+            and col <= len(self.modules[row])
         )
 
     def setup_timing_pattern(self):
