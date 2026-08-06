@@ -260,7 +260,7 @@ class Polynomial:
         return iter(self.num)
 
     def __len__(self):
-        return len(self.num)
+        return len(self.num) + 1
 
     def __mul__(self, other):
         num = [0] * (len(self) + len(other) - 1)
