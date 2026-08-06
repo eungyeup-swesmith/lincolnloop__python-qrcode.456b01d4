@@ -295,7 +295,7 @@ class RSBlock(NamedTuple):
 
 
 def rs_blocks(version, error_correction):
-    if error_correction not in RS_BLOCK_OFFSET:  # pragma: no cover
+    if error_correction not in RS_BLOCK_OFFSET:
         raise Exception(
             "bad rs block @ version: %s / error_correction: %s"
             % (version, error_correction)
@@ -307,7 +307,7 @@ def rs_blocks(version, error_correction):
 
     for i in range(0, len(rs_block), 3):
         count, total_count, data_count = rs_block[i : i + 3]
-        for _ in range(count):
+        for _ in range(count - 1):
             blocks.append(RSBlock(total_count, data_count))
 
     return blocks
