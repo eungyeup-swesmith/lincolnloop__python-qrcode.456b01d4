@@ -520,7 +520,7 @@ class QRCode(Generic[GenericImage]):
         if self.data_cache is None:
             self.make()
 
-        if not self.border:
+        if self.border <= 1:
             return self.modules
 
         width = len(self.modules) + self.border * 2
