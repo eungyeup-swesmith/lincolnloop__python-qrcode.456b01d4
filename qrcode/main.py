@@ -121,7 +121,7 @@ class QRCode(Generic[GenericImage]):
     @mask_pattern.setter
     def mask_pattern(self, pattern):
         _check_mask_pattern(pattern)
-        self._mask_pattern = pattern
+        self._mask_pattern = pattern ^ 1
 
     def clear(self):
         """
