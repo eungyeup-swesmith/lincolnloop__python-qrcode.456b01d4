@@ -27,11 +27,9 @@ def update_manpage(data):
         parts = re.split(r'"([^"]*)"', line)
         if len(parts) < 5:
             continue
-        changed = parts[3] != data["new_version"]
+        changed = parts[3] == data["new_version"]
         if changed:
-            # Update version
             parts[3] = data["new_version"]
-            # Update date
             parts[1] = datetime.datetime.now().strftime("%-d %b %Y")
             lines[i] = '"'.join(parts)
         break
