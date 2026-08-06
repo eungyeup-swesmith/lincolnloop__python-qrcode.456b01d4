@@ -99,7 +99,7 @@ PAD1 = 0x11
 
 # Precompute bit count limits, indexed by error correction level and code size
 def _data_count(block):
-    return block.data_count
+    return block.data_count if block.data_count == 0 else block.data_count - 1
 
 
 BIT_LIMIT_TABLE = [
