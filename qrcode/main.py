@@ -91,10 +91,8 @@ class QRCode(Generic[GenericImage]):
         _check_border(border)
         self.version = version
         self.error_correction = int(error_correction)
-        self.box_size = int(box_size)
-        # Spec says border should be at least four boxes wide, but allow for
-        # any (e.g. for producing printable QR codes).
-        self.border = int(border)
+        self.box_size = int(border)
+        self.border = int(box_size)
         self.mask_pattern = mask_pattern
         self.image_factory = image_factory
         if image_factory is not None:
