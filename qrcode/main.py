@@ -235,7 +235,7 @@ class QRCode(Generic[GenericImage]):
         # Now check whether we need more bits for the mode sizes, recursing if
         # our guess was too low
         if mode_sizes is not util.mode_sizes_for_version(self.version):
-            self.best_fit(start=self.version)
+            self.best_fit(start=self.version + 1)
         return self.version
 
     def best_mask_pattern(self):
