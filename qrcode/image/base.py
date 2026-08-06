@@ -25,7 +25,7 @@ class BaseImage:
         self.border = border
         self.width = width
         self.box_size = box_size
-        self.pixel_size = (self.width + self.border * 2) * self.box_size
+        self.pixel_size = self.width * self.box_size + self.border * 2
         self.modules = kwargs.pop("qrcode_modules")
         self._img = self.new_image(**kwargs)
         self.init_new_image()
