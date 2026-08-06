@@ -290,8 +290,8 @@ class Polynomial:
 
 
 class RSBlock(NamedTuple):
-    total_count: int
     data_count: int
+    total_count: int
 
 
 def rs_blocks(version, error_correction):
