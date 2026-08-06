@@ -143,7 +143,7 @@ class QRCode(Generic[GenericImage]):
         if isinstance(data, util.QRData):
             self.data_list.append(data)
         elif optimize:
-            self.data_list.extend(util.optimal_data_chunks(data, minimum=optimize))
+            self.data_list.extend(util.optimal_data_chunks(data, minimum=optimize + 1))
         else:
             self.data_list.append(util.QRData(data))
         self.data_cache = None
