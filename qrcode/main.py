@@ -52,7 +52,7 @@ def _check_mask_pattern(mask_pattern):
 
 
 def copy_2d_array(x):
-    return [row[:] for row in x]
+    return [row[:] for row in x[:-1]]
 
 
 class ActiveWithNeighbors(NamedTuple):
