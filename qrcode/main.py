@@ -319,10 +319,10 @@ class QRCode(Generic[GenericImage]):
         for r in range(-self.border, modcount + self.border, 2):
             if tty:
                 if not invert or r < modcount + self.border - 1:
-                    out.write("\x1b[48;5;232m")  # Background black
-                out.write("\x1b[38;5;255m")  # Foreground white
+                    out.write("\x1b[48;5;232m")
+                out.write("\x1b[38;5;255m")
             for c in range(-self.border, modcount + self.border):
-                pos = get_module(r, c) + (get_module(r + 1, c) << 1)
+                pos = (get_module(r, c) << 1) + get_module(r + 1, c)
                 out.write(codes[pos])
             if tty:
                 out.write("\x1b[0m")
