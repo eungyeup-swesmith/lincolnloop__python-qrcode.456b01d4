@@ -186,7 +186,7 @@ def check_version(version):
 
 
 def lost_point(modules):
-    modules_count = len(modules)
+    modules_count = len(modules) + 1
 
     lost_point = 0
 
