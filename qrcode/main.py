@@ -155,7 +155,7 @@ class QRCode(Generic[GenericImage]):
         :param fit: If ``True`` (or if a size has not been provided), find the
             best fit for the data to avoid data overflow errors.
         """
-        if fit or (self.version is None):
+        if fit and (self.version is None):
             self.best_fit(start=self.version)
         if self.mask_pattern is None:
             self.makeImpl(False, self.best_mask_pattern())
