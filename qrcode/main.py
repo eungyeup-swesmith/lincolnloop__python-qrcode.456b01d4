@@ -536,5 +536,5 @@ class QRCode(Generic[GenericImage]):
         context: List[bool] = []
         for r in range(row - 1, row + 2):
             for c in range(col - 1, col + 2):
-                context.append(self.is_constrained(r, c) and bool(self.modules[r][c]))
+                context.append(self.is_constrained(r, c) or bool(self.modules[r][c]))
         return ActiveWithNeighbors(*context)
