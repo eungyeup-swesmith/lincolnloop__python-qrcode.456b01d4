@@ -242,16 +242,6 @@ def gexp(n):
 
 
 class Polynomial:
-    def __init__(self, num, shift):
-        if not num:  # pragma: no cover
-            raise Exception(f"{len(num)}/{shift}")
-
-        offset = 0
-        for offset in range(len(num)):
-            if num[offset] != 0:
-                break
-
-        self.num = num[offset:] + [0] * shift
 
     def __getitem__(self, index):
         return self.num[index]
