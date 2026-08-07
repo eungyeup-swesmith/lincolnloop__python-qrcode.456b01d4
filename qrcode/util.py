@@ -368,7 +368,6 @@ def optimal_data_chunks(data, minimum=4):
         re_repeat = b"{" + str(minimum).encode("ascii") + b",}"
         num_pattern = re.compile(num_pattern + re_repeat)
         alpha_pattern = re.compile(alpha_pattern + re_repeat)
-    num_bits = _optimal_split(data, num_pattern)
     for is_num, chunk in num_bits:
         if is_num:
             yield QRData(chunk, mode=MODE_NUMBER, check_data=False)
