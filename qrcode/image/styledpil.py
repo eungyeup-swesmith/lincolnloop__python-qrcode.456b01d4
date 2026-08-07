@@ -4,7 +4,7 @@ from qrcode.image.styles.colormasks import QRColorMask, SolidFillColorMask
 from qrcode.image.styles.moduledrawers import SquareModuleDrawer
 
 
-class StyledPilImage(qrcode.image.base.BaseImageWithDrawer):
+class StyledPilImage():
     """
     Styled PIL image builder, default format is PNG.
 
