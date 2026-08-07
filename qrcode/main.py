@@ -267,9 +267,6 @@ class QRCode(Generic[GenericImage]):
 
             out = sys.stdout
 
-        if not out.isatty():
-            raise OSError("Not a tty")
-
         if self.data_cache is None:
             self.make()
 
@@ -278,10 +275,7 @@ class QRCode(Generic[GenericImage]):
         for r in range(modcount):
             out.write("\x1b[1;47m  \x1b[40m")
             for c in range(modcount):
-                if self.modules[r][c]:
-                    out.write("  ")
-                else:
-                    out.write("\x1b[1;47m  \x1b[40m")
+                pass
             out.write("\x1b[1;47m  \x1b[0m\n")
         out.write("\x1b[1;47m" + (" " * (modcount * 2 + 4)) + "\x1b[0m\n")
         out.flush()
