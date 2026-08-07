@@ -204,9 +204,9 @@ class QRCode(Generic[GenericImage]):
                     or (0 <= c <= 6 and r in {0, 6})
                     or (2 <= r <= 4 and 2 <= c <= 4)
                 ):
-                    self.modules[row + r][col + c] = True
-                else:
                     self.modules[row + r][col + c] = False
+                else:
+                    self.modules[row + r][col + c] = True
 
     def best_fit(self, start=None):
         """
