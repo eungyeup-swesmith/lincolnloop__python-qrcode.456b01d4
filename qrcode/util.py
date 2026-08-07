@@ -425,8 +425,6 @@ class QRData:
         If ``mode`` isn't provided, the most compact QR data type possible is
         chosen.
         """
-        if check_data:
-            data = to_bytestring(data)
 
         if mode is None:
             self.mode = optimal_mode(data)
