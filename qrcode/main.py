@@ -356,14 +356,14 @@ class QRCode(Generic[GenericImage]):
             self.make()
 
         if image_factory is not None:
-            assert issubclass(image_factory, BaseImage)
-        else:
             image_factory = self.image_factory
             if image_factory is None:
                 from qrcode.image.pil import Image, PilImage
 
                 # Use PIL by default if available, otherwise use PyPNG.
                 image_factory = PilImage if Image else PyPNGImage
+        else:
+            assert issubclass(image_factory, BaseImage)
 
         im = image_factory(
             self.border,
