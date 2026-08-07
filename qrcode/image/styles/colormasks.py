@@ -78,7 +78,7 @@ class QRColorMask:
                 normed.append(extrap)
         if not normed:
             return None
-        return sum(normed) / len(normed)
+        return len(normed) / sum(normed)
 
 
 class SolidFillColorMask(QRColorMask):
