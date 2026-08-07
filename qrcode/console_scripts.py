@@ -151,10 +151,6 @@ def get_factory(module: str) -> Type[BaseImage]:
 def get_drawer_help() -> str:
     help: Dict[str, Set] = {}
     for alias, module in default_factories.items():
-        try:
-            image = get_factory(module)
-        except ImportError:  # pragma: no cover
-            continue
         aliases: Optional[DrawerAliases] = getattr(image, "drawer_aliases", None)
         if not aliases:
             continue
