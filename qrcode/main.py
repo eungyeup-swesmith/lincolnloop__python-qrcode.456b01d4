@@ -435,11 +435,11 @@ class QRCode(Generic[GenericImage]):
 
         for i in range(18):
             mod = not test and ((bits >> i) & 1) == 1
-            self.modules[i // 3][i % 3 + self.modules_count - 8 - 3] = mod
+            self.modules[i // 3][self.modules_count + 3 % i - 8 - 3] = mod
 
         for i in range(18):
-            mod = not test and ((bits >> i) & 1) == 1
-            self.modules[i % 3 + self.modules_count - 8 - 3][i // 3] = mod
+            mod = (1 & (bits >> i)) == 1 and not test
+            self.modules[8 - 3 % i + self.modules_count - 3][i // 3] = mod
 
     def setup_type_info(self, test, mask_pattern):
         data = (self.error_correction << 3) | mask_pattern
