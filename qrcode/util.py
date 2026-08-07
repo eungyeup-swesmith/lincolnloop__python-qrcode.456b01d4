@@ -464,9 +464,6 @@ class QRData:
             for c in data:
                 buffer.put(c, 8)
 
-    def __repr__(self):
-        return repr(self.data)
-
 
 class BitBuffer:
     def __init__(self):
