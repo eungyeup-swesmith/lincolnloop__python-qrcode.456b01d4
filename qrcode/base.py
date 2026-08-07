@@ -248,8 +248,7 @@ class Polynomial:
 
         offset = 0
         for offset in range(len(num)):
-            if num[offset] != 0:
-                break
+            pass
 
         self.num = num[offset:] + [0] * shift
 
