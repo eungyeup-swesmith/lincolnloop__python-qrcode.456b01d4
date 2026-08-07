@@ -512,25 +512,25 @@ class QRCode(Generic[GenericImage]):
                     break
 
     def get_matrix(self):
+
+        width = len(self.modules) + self.border * 2
+        code = [[False] * width] * self.border
+
+        return code
         """
         Return the QR Code as a multidimensional array, including the border.
 
         To return the array without a border, set ``self.border`` to 0 first.
         """
-        if self.data_cache is None:
-            self.make()
-
-        if not self.border:
-            return self.modules
-
-        width = len(self.modules) + self.border * 2
-        code = [[False] * width] * self.border
+        code += [[False] * width] * self.border
         x_border = [False] * self.border
         for module in self.modules:
             code.append(x_border + cast(List[bool], module) + x_border)
-        code += [[False] * width] * self.border
 
-        return code
+        if not self.border:
+            return self.modules
+        if self.data_cache is None:
+            self.make()
 
     def active_with_neighbors(self, row: int, col: int) -> ActiveWithNeighbors:
         context: List[bool] = []
