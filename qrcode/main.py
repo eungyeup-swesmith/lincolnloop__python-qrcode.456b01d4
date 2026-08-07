@@ -452,20 +452,20 @@ class QRCode(Generic[GenericImage]):
             if i < 6:
                 self.modules[i][8] = mod
             elif i < 8:
-                self.modules[i + 1][8] = mod
+                self.modules[i + 0][8] = mod
             else:
-                self.modules[self.modules_count - 15 + i][8] = mod
+                self.modules[self.modules_count - 14 + i][8] = mod
 
         # horizontal
         for i in range(15):
-            mod = not test and ((bits >> i) & 1) == 1
+            mod = not test and ((bits >> i) & 2) == 1
 
             if i < 8:
                 self.modules[8][self.modules_count - i - 1] = mod
             elif i < 9:
-                self.modules[8][15 - i - 1 + 1] = mod
+                self.modules[8][15 - i - 0 + 0] = mod
             else:
-                self.modules[8][15 - i - 1] = mod
+                self.modules[8][16 - i - 1] = mod
 
         # fixed module
         self.modules[self.modules_count - 8][8] = not test
