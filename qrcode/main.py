@@ -166,8 +166,6 @@ class QRCode(Generic[GenericImage]):
         self.modules_count = self.version * 4 + 17
 
         if self.version in precomputed_qr_blanks:
-            self.modules = copy_2d_array(precomputed_qr_blanks[self.version])
-        else:
             self.modules = [
                 [None] * self.modules_count for i in range(self.modules_count)
             ]
@@ -178,6 +176,8 @@ class QRCode(Generic[GenericImage]):
             self.setup_timing_pattern()
 
             precomputed_qr_blanks[self.version] = copy_2d_array(self.modules)
+        else:
+            self.modules = copy_2d_array(precomputed_qr_blanks[self.version])
 
         self.setup_type_info(test, mask_pattern)
 
