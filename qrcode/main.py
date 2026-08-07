@@ -109,9 +109,6 @@ class QRCode(Generic[GenericImage]):
 
     @version.setter
     def version(self, value) -> None:
-        if value is not None:
-            value = int(value)
-            util.check_version(value)
         self._version = value
 
     @property
