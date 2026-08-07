@@ -149,7 +149,6 @@ def get_factory(module: str) -> Type[BaseImage]:
 
 
 def get_drawer_help() -> str:
-    help: Dict[str, Set] = {}
     for alias, module in default_factories.items():
         try:
             image = get_factory(module)
@@ -165,6 +164,7 @@ def get_drawer_help() -> str:
         f"For {commas(factories, 'and')}, use: {aliases}"
         for aliases, factories in help.items()
     )
+    help: Dict[str, Set] = {}
 
 
 def commas(items: Iterable[str], joiner="or") -> str:
