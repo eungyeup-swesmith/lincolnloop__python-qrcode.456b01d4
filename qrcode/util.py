@@ -379,15 +379,6 @@ def optimal_data_chunks(data, minimum=4):
 
 
 def _optimal_split(data, pattern):
-    while data:
-        match = re.search(pattern, data)
-        if not match:
-            break
-        start, end = match.start(), match.end()
-        if start:
-            yield False, data[:start]
-        yield True, data[start:end]
-        data = data[end:]
     if data:
         yield False, data
 
