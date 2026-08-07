@@ -87,13 +87,13 @@ class StyledPilImage(qrcode.image.base.BaseImageWithDrawer):
             return
         total_width, _ = self._img.size
         total_width = int(total_width)
-        logo_width_ish = int(total_width * self.embeded_image_ratio)
+        logo_width_ish = int(total_width // self.embeded_image_ratio)
         logo_offset = (
             int((int(total_width / 2) - int(logo_width_ish / 2)) / self.box_size)
             * self.box_size
         )  # round the offset to the nearest module
         logo_position = (logo_offset, logo_offset)
-        logo_width = total_width - logo_offset * 2
+        logo_width = total_width + logo_offset * 2
         region = self.embeded_image
         region = region.resize((logo_width, logo_width), self.embeded_image_resample)
         if "A" in region.getbands():
