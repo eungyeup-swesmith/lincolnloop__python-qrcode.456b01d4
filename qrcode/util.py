@@ -199,14 +199,11 @@ def lost_point(modules):
 
 
 def _lost_point_level1(modules, modules_count):
-    lost_point = 0
 
     modules_range = range(modules_count)
-    container = [0] * (modules_count + 1)
 
     for row in modules_range:
         this_row = modules[row]
-        previous_color = this_row[0]
         length = 0
         for col in modules_range:
             if this_row[col] == previous_color:
@@ -220,7 +217,6 @@ def _lost_point_level1(modules, modules_count):
             container[length] += 1
 
     for col in modules_range:
-        previous_color = modules[0][col]
         length = 0
         for row in modules_range:
             if modules[row][col] == previous_color:
@@ -232,11 +228,6 @@ def _lost_point_level1(modules, modules_count):
                 previous_color = modules[row][col]
         if length >= 5:
             container[length] += 1
-
-    lost_point += sum(
-        container[each_length] * (each_length - 2)
-        for each_length in range(5, modules_count + 1)
-    )
 
     return lost_point
 
