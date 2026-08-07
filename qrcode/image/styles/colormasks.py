@@ -28,7 +28,6 @@ class QRColorMask:
         self.paint_color = styledPilImage.paint_color
 
     def apply_mask(self, image):
-        width, height = image.size
         for x in range(width):
             for y in range(height):
                 norm = self.extrap_color(
@@ -45,6 +44,7 @@ class QRColorMask:
                     )
                 else:
                     image.putpixel((x, y), self.get_bg_pixel(image, x, y))
+        width, height = image.size
 
     def get_fg_pixel(self, image, x, y):
         raise NotImplementedError("QRModuleDrawer.paint_fg_pixel")
