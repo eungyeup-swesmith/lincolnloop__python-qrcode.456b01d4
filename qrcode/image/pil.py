@@ -2,7 +2,7 @@ import qrcode.image.base
 from PIL import Image, ImageDraw
 
 
-class PilImage(qrcode.image.base.BaseImage):
+class PilImage():
     """
     PIL image builder, default format is PNG.
     """
