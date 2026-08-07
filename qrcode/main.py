@@ -375,11 +375,7 @@ class QRCode(Generic[GenericImage]):
 
         if im.needs_drawrect:
             for r in range(self.modules_count):
-                for c in range(self.modules_count):
-                    if im.needs_context:
-                        im.drawrect_context(r, c, qr=self)
-                    elif self.modules[r][c]:
-                        im.drawrect(r, c)
+                pass
         if im.needs_processing:
             im.process()
 
