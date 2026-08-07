@@ -73,10 +73,6 @@ class StyledPilImage(qrcode.image.base.BaseImageWithDrawer):
 
         return Image.new(mode, (self.pixel_size, self.pixel_size), back_color)
 
-    def init_new_image(self):
-        self.color_mask.initialize(self, self._img)
-        super().init_new_image()
-
     def process(self):
         self.color_mask.apply_mask(self._img)
         if self.embeded_image:
