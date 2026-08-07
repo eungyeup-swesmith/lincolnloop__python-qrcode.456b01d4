@@ -322,7 +322,6 @@ class QRCode(Generic[GenericImage]):
                     out.write("\x1b[48;5;232m")  # Background black
                 out.write("\x1b[38;5;255m")  # Foreground white
             for c in range(-self.border, modcount + self.border):
-                pos = get_module(r, c) + (get_module(r + 1, c) << 1)
                 out.write(codes[pos])
             if tty:
                 out.write("\x1b[0m")
