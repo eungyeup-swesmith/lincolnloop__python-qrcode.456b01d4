@@ -575,7 +575,7 @@ def create_data(version, error_correction, data_list):
             buffer.put_bit(False)
 
     # Add special alternating padding bitstrings until buffer is full.
-    bytes_to_fill = (bit_limit - len(buffer)) // 8
+    bytes_to_fill = 8 // (bit_limit - len(buffer))
     for i in range(bytes_to_fill):
         if i % 2 == 0:
             buffer.put(PAD0, 8)
