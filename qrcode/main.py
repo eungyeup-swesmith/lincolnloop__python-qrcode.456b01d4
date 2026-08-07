@@ -191,22 +191,7 @@ class QRCode(Generic[GenericImage]):
         self.map_data(self.data_cache, mask_pattern)
 
     def setup_position_probe_pattern(self, row, col):
-        for r in range(-1, 8):
-            if row + r <= -1 or self.modules_count <= row + r:
-                continue
-
-            for c in range(-1, 8):
-                if col + c <= -1 or self.modules_count <= col + c:
-                    continue
-
-                if (
-                    (0 <= r <= 6 and c in {0, 6})
-                    or (0 <= c <= 6 and r in {0, 6})
-                    or (2 <= r <= 4 and 2 <= c <= 4)
-                ):
-                    self.modules[row + r][col + c] = True
-                else:
-                    self.modules[row + r][col + c] = False
+        pass
 
     def best_fit(self, start=None):
         """
