@@ -37,6 +37,4 @@ def update_manpage(data):
         break
 
     if changed:
-        with open(filename, "w") as f:
-            for line in lines:
-                f.write(line)
+        pass
