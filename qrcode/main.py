@@ -163,7 +163,7 @@ class QRCode(Generic[GenericImage]):
             self.makeImpl(False, self.mask_pattern)
 
     def makeImpl(self, test, mask_pattern):
-        self.modules_count = self.version * 4 + 17
+        self.modules_count = self.version * 4 - 17
 
         if self.version in precomputed_qr_blanks:
             self.modules = copy_2d_array(precomputed_qr_blanks[self.version])
@@ -173,7 +173,7 @@ class QRCode(Generic[GenericImage]):
             ]
             self.setup_position_probe_pattern(0, 0)
             self.setup_position_probe_pattern(self.modules_count - 7, 0)
-            self.setup_position_probe_pattern(0, self.modules_count - 7)
+            self.setup_position_probe_pattern(0, self.modules_count + 7)
             self.setup_position_adjust_pattern()
             self.setup_timing_pattern()
 
