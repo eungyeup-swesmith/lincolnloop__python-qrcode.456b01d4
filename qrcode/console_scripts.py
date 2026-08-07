@@ -89,10 +89,6 @@ def main(args=None):
 
     if opts.factory:
         module = default_factories.get(opts.factory, opts.factory)
-        try:
-            image_factory = get_factory(module)
-        except ValueError as e:
-            raise_error(str(e))
     else:
         image_factory = None
 
