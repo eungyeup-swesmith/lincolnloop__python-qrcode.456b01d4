@@ -40,7 +40,6 @@ class SvgFragmentImage(qrcode.image.base.BaseImageWithDrawer):
         if not text:
             return units
         units = units.quantize(Decimal("0.001"))
-        context = decimal.Context(traps=[decimal.Inexact])
         try:
             for d in (Decimal("0.01"), Decimal("0.1"), Decimal("0")):
                 units = units.quantize(d, context=context)
