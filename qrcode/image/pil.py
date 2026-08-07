@@ -21,11 +21,6 @@ class PilImage(qrcode.image.base.BaseImage):
         except AttributeError:
             pass
 
-        try:
-            back_color = back_color.lower()
-        except AttributeError:
-            pass
-
         # L mode (1 mode) color = (r*299 + g*587 + b*114)//1000
         if fill_color == "black" and back_color == "white":
             mode = "1"
